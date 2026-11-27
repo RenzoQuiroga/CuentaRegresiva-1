@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuenta regresiva</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="contenedor">
+
+        <header>
+            <h1>Cuenta regresiva</h1>
+            <p>Cada segundo cuenta</p>
+        </header>
+
+        <!-- Selector de fecha y hora -->
+        <section class="configuracion">
+            <label for="fecha">Seleccioná una fecha y hora</label>
+            <input type="datetime-local" id="fecha">
+            <button id="iniciar">Iniciar</button>
+        </section>
+
+        <!-- Reloj circular -->
+        <section class="reloj">
+
+            <svg viewBox="0 0 300 300">
+                <circle class="circulo-fondo"
+                        cx="150" cy="150" r="135">
+                </circle>
+
+                <circle id="progreso"
+                        class="circulo-progreso"
+                        cx="150" cy="150" r="135">
+                </circle>
+            </svg>
+
+            <div class="reloj-contenido">
+                <span>TIEMPO RESTANTE</span>
+                <h2 id="dias-reloj">00</h2>
+                <span>DÍAS</span>
+                <p id="porcentaje">100% restante</p>
+            </div>
+
+        </section>
+
+        <!-- Contador de tiempo -->
+        <section class="contador">
+
+            <div class="tarjeta">
+                <span id="dias">00</span>
+                <p>Días</p>
+            </div>
+
+            <div class="tarjeta">
+                <span id="horas">00</span>
+                <p>Horas</p>
+            </div>
+
+            <div class="tarjeta">
+                <span id="minutos">00</span>
+                <p>Minutos</p>
+            </div>
+
+            <div class="tarjeta">
+                <span id="segundos">00</span>
+                <p>Segundos</p>
+            </div>
+
+        </section>
+
+        <!-- Estado de la cuenta regresiva -->
+        <p id="estado">Ingresá una fecha para comenzar</p>
+
+        <!-- Botón de reinicio -->
+        <button id="reiniciar">Reiniciar</button>
+        <button id="sonido">🔊 Sonido activado</button>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

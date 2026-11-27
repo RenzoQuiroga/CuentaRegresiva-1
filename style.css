@@ -1,0 +1,272 @@
+
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #111827;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Contenedor principal */
+.contenedor {
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+/* Encabezado */
+header {
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 32px;
+    font-weight: 600;
+}
+
+header p {
+    color: #9ca3af;
+    margin-top: 8px;
+}
+
+/* Configuración de fecha */
+.configuracion {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.configuracion label {
+    width: 100%;
+    font-size: 14px;
+    color: #aab4c7;
+    margin-bottom: 5px;
+}
+
+#fecha {
+    background: #1f2937;
+    color: #ffffff;
+    border: 1px solid #374151;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    color-scheme: dark;
+    outline: none;
+    min-width: 0;
+    max-width: 100%;
+}
+
+#fecha:focus {
+    border-color: #a394ff;
+}
+
+/* Botón iniciar */
+#iniciar {
+    background: #7865e8;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#iniciar:hover {
+    background: #9180ff;
+    box-shadow: 0 0 15px #7865e850;
+}
+
+/* Reloj circular */
+.reloj {
+    position: relative;
+    width: 300px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    margin: 25px auto;
+}
+
+.reloj svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+/* Círculo de fondo */
+.circulo-fondo {
+    fill: none;
+    stroke: #293347;
+    stroke-width: 10;
+}
+
+/* Círculo de progreso */
+.circulo-progreso {
+    fill: none;
+    stroke: #a394ff;
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-dasharray: 848.23;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s linear;
+    filter: drop-shadow(0 0 6px #7865e8);
+}
+
+/* Contenido interior del reloj */
+.reloj-contenido {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.reloj-contenido span:first-child {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #aab4c7;
+}
+
+#dias-reloj {
+    font-size: 76px;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.reloj-contenido span {
+    color: #b9adff;
+}
+
+#porcentaje {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+/* Tarjetas del contador */
+.contador {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.tarjeta {
+    background: #1f2937;
+    border: 1px solid #2d3748;
+    border-radius: 14px;
+    padding: 20px 5px;
+    box-shadow: 0 5px 15px #00000020;
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    border-color: #7865e8;
+}
+
+.tarjeta span {
+    font-size: 32px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.tarjeta p {
+    font-size: 13px;
+    color: #aab4c7;
+    margin-top: 5px;
+}
+
+/* Mensaje de estado */
+#estado {
+    margin: 25px 0 20px;
+    font-size: 14px;
+    color: #9ca3af;
+}
+
+/* Botón reiniciar */
+#reiniciar {
+    background: transparent;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    padding: 10px 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#reiniciar:hover {
+    background: #1f2937;
+    border-color: #a394ff;
+    color: white;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 480px) {
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .reloj {
+        width: 260px;
+    }
+
+    #dias-reloj {
+        font-size: 64px;
+    }
+
+    .contador {
+        gap: 7px;
+    }
+
+    .tarjeta {
+        padding: 15px 3px;
+    }
+
+    .tarjeta span {
+        font-size: 25px;
+    }
+
+    .tarjeta p {
+        font-size: 11px;
+    }
+
+}
+/* Botón de sonido */
+#sonido {
+    background: transparent;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: 0.3s;
+}
+
+#sonido:hover {
+    background: #1f2937;
+    border-color: #a394ff;
+    color: white;
+}
+
+#sonido.desactivado {
+    opacity: 0.5;
+}
