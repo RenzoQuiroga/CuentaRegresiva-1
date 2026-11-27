@@ -142,58 +142,38 @@ reiniciar.addEventListener("click", function () {
 const botonSonido = document.getElementById("sonido");
 
 let sonidoActivado = true;
-let contextoAudio = null;
 let ultimoSegundo = null;
+
+const audioTick = new Audio("sonidos/tick.mp3");
+
+audioTick.preload = "auto";
+audioTick.volume = 1;
 
 // Preparar el audio
 function prepararAudio() {
 
-    if (!contextoAudio) {
-        contextoAudio = new (
-            window.AudioContext || window.webkitAudioContext
-        )();
-    }
+    audioTick.load();
 
-    if (contextoAudio.state === "suspended") {
-        contextoAudio.resume().catch(console.error);
-    }
+    audioTick.play().then(() => {
+        audioTick.pause();
+        audioTick.currentTime = 0;
+    }).catch(error => {
+        console.log("Audio pendiente de activación:", error);
+    });
+
 }
 
 // Generar sonido cinematográfico
 function reproducirTick() {
 
-    if (!sonidoActivado || !contextoAudio) return;
+    if (!sonidoActivado) return;
 
-    if (contextoAudio.state !== "running") return;
+    audioTick.currentTime = 0;
 
-    const ahora = contextoAudio.currentTime;
+    audioTick.play().catch(error => {
+        console.log("Error al reproducir sonido:", error);
+    });
 
-    const oscilador = contextoAudio.createOscillator();
-    const volumen = contextoAudio.createGain();
-
-    oscilador.type = "triangle";
-
-    oscilador.frequency.setValueAtTime(180, ahora);
-
-    oscilador.frequency.exponentialRampToValueAtTime(
-        45, ahora + 0.15
-    );
-
-    volumen.gain.setValueAtTime(0.001, ahora);
-
-    volumen.gain.exponentialRampToValueAtTime(
-        0.35, ahora + 0.005
-    );
-
-    volumen.gain.exponentialRampToValueAtTime(
-        0.001, ahora + 0.18
-    );
-
-    oscilador.connect(volumen);
-    volumen.connect(contextoAudio.destination);
-
-    oscilador.start(ahora);
-    oscilador.stop(ahora + 0.2);
 }
 
 // Activar o desactivar sonido
