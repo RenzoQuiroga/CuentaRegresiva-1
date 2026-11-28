@@ -71,9 +71,9 @@ if (totalSegundos !== ultimoSegundo) {
 
     // Finalizar la cuenta regresiva
     if (restante === 0) {
-
+detenerAudio();
         clearInterval(intervalo);
-
+intervalo = null;
         estado.textContent = "¡Llegó el momento!";
         progreso.style.opacity = "0";
 
@@ -97,7 +97,7 @@ iniciar.addEventListener("click", function () {
     }
 
     clearInterval(intervalo);
-
+intervalo = null;
     fechaObjetivo = objetivo;
     tiempoTotal = fechaObjetivo - ahora;
     ultimoSegundo = null;
@@ -117,9 +117,9 @@ if (sonidoActivado) {
 
 // Reiniciar la cuenta regresiva
 reiniciar.addEventListener("click", function () {
-
+detenerAudio();
     clearInterval(intervalo);
-
+intervalo = null;
     fecha.value = "";
 
     dias.textContent = "00";
@@ -148,17 +148,17 @@ const audioTick = new Audio("sonidos/tick.mp3");
 
 audioTick.preload = "auto";
 audioTick.volume = 1;
+audioTick.loop = true;
 
 // Preparar el audio
 function prepararAudio() {
 
-    audioTick.load();
+    if (!sonidoActivado) return;
 
-    audioTick.play().then(() => {
-        audioTick.pause();
-        audioTick.currentTime = 0;
-    }).catch(error => {
-        console.log("Audio pendiente de activación:", error);
+    audioTick.currentTime = 0;
+
+    audioTick.play().catch(error => {
+        console.log("Error de audio:", error);
     });
 
 }
@@ -168,11 +168,19 @@ function reproducirTick() {
 
     if (!sonidoActivado) return;
 
-    audioTick.currentTime = 0;
+    if (audioTick.paused) {
 
-    audioTick.play().catch(error => {
-        console.log("Error al reproducir sonido:", error);
-    });
+        audioTick.play().catch(error => {
+            console.log("Error de audio:", error);
+        });
+
+    }
+
+}
+function detenerAudio() {
+
+    audioTick.pause();
+    audioTick.currentTime = 0;
 
 }
 
@@ -183,12 +191,16 @@ botonSonido.addEventListener("click", function () {
 
     if (sonidoActivado) {
 
-        prepararAudio();
+        if (intervalo && fechaObjetivo > Date.now()) {
+            prepararAudio();
+        }
 
         botonSonido.textContent = "🔊 Sonido activado";
         botonSonido.classList.remove("desactivado");
 
     } else {
+
+        detenerAudio();
 
         botonSonido.textContent = "🔇 Sonido desactivado";
         botonSonido.classList.add("desactivado");
