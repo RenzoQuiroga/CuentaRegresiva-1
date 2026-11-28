@@ -35,7 +35,7 @@ header h1 {
 }
 
 header p {
-    color: #9ca3af;
+    color: #9faf9c;
     margin-top: 8px;
 }
 
@@ -51,14 +51,14 @@ header p {
 .configuracion label {
     width: 100%;
     font-size: 14px;
-    color: #aab4c7;
+    color: #afc7aa;
     margin-bottom: 5px;
 }
 
 #fecha {
-    background: #1f2937;
+    background: #24371f;
     color: #ffffff;
-    border: 1px solid #374151;
+    border: 1px solid #375140;
     border-radius: 10px;
     padding: 12px;
     font-size: 14px;
@@ -69,12 +69,12 @@ header p {
 }
 
 #fecha:focus {
-    border-color: #a394ff;
+    border-color: #94ffa2;
 }
 
 /* Botón iniciar */
 #iniciar {
-    background: #7865e8;
+    background: #65e8a6;
     color: white;
     border: none;
     border-radius: 10px;
@@ -86,8 +86,8 @@ header p {
 }
 
 #iniciar:hover {
-    background: #9180ff;
-    box-shadow: 0 0 15px #7865e850;
+    background: #80ff86;
+    box-shadow: 0 0 15px #65e87650;
 }
 
 /* Reloj circular */
@@ -115,13 +115,13 @@ header p {
 /* Círculo de progreso */
 .circulo-progreso {
     fill: none;
-    stroke: #a394ff;
+    stroke: #94ffc4;
     stroke-width: 10;
     stroke-linecap: round;
     stroke-dasharray: 848.23;
     stroke-dashoffset: 0;
     transition: stroke-dashoffset 0.5s linear;
-    filter: drop-shadow(0 0 6px #7865e8);
+    filter: drop-shadow(0 0 6px #8ee865);
 }
 
 /* Contenido interior del reloj */
@@ -148,7 +148,7 @@ header p {
 }
 
 .reloj-contenido span {
-    color: #b9adff;
+    color: #adffe0;
 }
 
 #porcentaje {
@@ -166,8 +166,8 @@ header p {
 }
 
 .tarjeta {
-    background: #1f2937;
-    border: 1px solid #2d3748;
+    background: #1f3729;
+    border: 1px solid #2d482e;
     border-radius: 14px;
     padding: 20px 5px;
     box-shadow: 0 5px 15px #00000020;
@@ -176,7 +176,7 @@ header p {
 
 .tarjeta:hover {
     transform: translateY(-4px);
-    border-color: #7865e8;
+    border-color: #69e865;
 }
 
 .tarjeta span {
@@ -202,7 +202,7 @@ header p {
 #reiniciar {
     background: transparent;
     color: #cbd5e1;
-    border: 1px solid #475569;
+    border: 1px solid #4b6947;
     border-radius: 10px;
     padding: 10px 25px;
     font-size: 14px;
@@ -212,7 +212,7 @@ header p {
 
 #reiniciar:hover {
     background: #1f2937;
-    border-color: #a394ff;
+    border-color: #94ffc4;
     color: white;
 }
 
@@ -251,8 +251,8 @@ header p {
 /* Botón de sonido */
 #sonido {
     background: transparent;
-    color: #cbd5e1;
-    border: 1px solid #475569;
+    color: #cbe1cc;
+    border: 1px solid #486947;
     border-radius: 10px;
     padding: 10px 20px;
     font-size: 14px;
@@ -262,8 +262,8 @@ header p {
 }
 
 #sonido:hover {
-    background: #1f2937;
-    border-color: #a394ff;
+    background: #23371f;
+    border-color: #9dff94;
     color: white;
 }
 
